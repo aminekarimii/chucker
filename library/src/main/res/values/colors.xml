@@ -13,6 +13,7 @@
     <color name="chucker_color_on_error">#ffffff</color>
 
     <color name="chucker_status_default">#212121</color>
+    <color name="chucker_status_complete">#4CAF50</color>
     <color name="chucker_status_requested">#9E9E9E</color>
     <color name="chucker_status_error">#F44336</color>
     <color name="chucker_status_500">#B71C1C</color>

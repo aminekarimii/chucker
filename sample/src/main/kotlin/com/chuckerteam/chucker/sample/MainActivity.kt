@@ -20,6 +20,7 @@ import androidx.lifecycle.lifecycleScope
 import com.chuckerteam.chucker.api.Chucker
 import com.chuckerteam.chucker.api.ChuckerCollector
 import com.chuckerteam.chucker.api.ExportFormat
+import com.chuckerteam.chucker.api.OcrLogger
 import com.chuckerteam.chucker.sample.compose.ChuckerSampleMainScreen
 import com.chuckerteam.chucker.sample.compose.theme.ChuckerTheme
 import kotlinx.coroutines.Dispatchers
@@ -41,6 +42,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        OcrLogger.initialize(applicationContext)
+        simulateOCRLogs()
+
         setContent {
             ChuckerTheme {
                 val windowSize = calculateWindowSizeClass(this)
@@ -89,7 +94,7 @@ class MainActivity : ComponentActivity() {
                 .detectDiskReads()
                 .detectDiskWrites()
                 .penaltyLog()
-                .penaltyDeath()
+                //.penaltyDeath()
                 .build(),
         )
     }
@@ -101,22 +106,9 @@ class MainActivity : ComponentActivity() {
 
     private fun generateExportFile(exportFormat: ExportFormat) {
         lifecycleScope.launch {
-            val uri =
-                withContext(Dispatchers.IO) {
-                    ChuckerCollector(this@MainActivity)
-                        .writeTransactions(this@MainActivity, null, exportFormat)
-                }
-            if (uri == null) {
-                Toast
-                    .makeText(
-                        applicationContext,
-                        R.string.export_to_file_failure,
-                        Toast.LENGTH_SHORT,
-                    ).show()
-            } else {
-                val successMessage =
-                    applicationContext.getString(R.string.export_to_file_success, uri.path)
-                Toast.makeText(applicationContext, successMessage, Toast.LENGTH_SHORT).show()
+            withContext(Dispatchers.IO) {
+                ChuckerCollector(this@MainActivity)
+                    .writeTransactions(this@MainActivity, null, exportFormat)
             }
         }
     }
@@ -134,4 +126,138 @@ class MainActivity : ComponentActivity() {
             Log.e("openUrlInBrowser", "No application can handle this request: ${e.message}", e)
         }
     }
+
+    private fun simulateOCRLogs() {
+        OcrLogger.info("Sample app started", "SampleApp")
+
+        simulateSuccessfulPassportScan()
+
+        Thread.sleep(500)
+
+        simulateFailedIdCardScan()
+    }
+
+    private fun simulateSuccessfulPassportScan() {
+        val sessionId = OcrLogger.startScanSession("PASSPORT")
+
+        OcrLogger.debug("Camera initialized successfully", "CameraManager", sessionId)
+        OcrLogger.info("Initializing OCR scanner for PASSPORT", "OCRMasterScanner", sessionId)
+
+        OcrLogger.logScannerInitialization(
+            documentType = "PASSPORT",
+            token = "sample_token_abc123xyz",
+            sessionId = sessionId,
+        )
+
+        OcrLogger.logStrategySet("PassportScanStrategy", sessionId)
+
+        OcrLogger.info("Camera preview started", "CameraManager", sessionId)
+        OcrLogger.debug("Auto-focus enabled", "CameraManager", sessionId)
+
+        OcrLogger.logDocumentAnalyzerLaunch(
+            documentType = "PASSPORT",
+            language = "en",
+            country = "US",
+            serviceId = "ocr-service-v2",
+            sessionId = sessionId,
+        )
+
+        OcrLogger.info("Document detected in frame", "DocumentDetector", sessionId)
+        OcrLogger.info("Document quality check: PASSED", "QualityAnalyzer", sessionId)
+        OcrLogger.debug("Lighting conditions: GOOD", "QualityAnalyzer", sessionId)
+
+        OcrLogger.info("Starting OCR processing", "OCRProcessor", sessionId)
+        OcrLogger.debug("Processing MRZ zone", "OCRProcessor", sessionId)
+        OcrLogger.debug("Extracting personal data", "OCRProcessor", sessionId)
+
+        OcrLogger.logOCRResult(
+            sessionId = sessionId,
+            resultCode = 200,
+            statusCode = "SUCCESS",
+            statusLabel = "Scan completed successfully",
+            documentType = "PASSPORT",
+            hasRequestedInfo = true,
+            hasRequestedFiles = true,
+        )
+
+        OcrLogger.logDataValidation(
+            documentType = "PASSPORT",
+            isValid = true,
+            sessionId = sessionId,
+        )
+
+        OcrLogger.info("Scan completed successfully", "OCRMasterScanner", sessionId)
+
+        OcrLogger.endScanSession(
+            sessionId = sessionId,
+            status = "COMPLETED",
+            resultCode = 200,
+            statusCode = "SUCCESS",
+        )
+    }
+
+    private fun simulateFailedIdCardScan() {
+        val sessionId = OcrLogger.startScanSession("ID_CARD")
+
+        OcrLogger.debug("Camera initialized successfully", "CameraManager", sessionId)
+        OcrLogger.info("Initializing OCR scanner for ID_CARD", "OCRMasterScanner", sessionId)
+
+        OcrLogger.logScannerInitialization(
+            documentType = "ID_CARD",
+            token = "sample_token_def456uvw",
+            sessionId = sessionId,
+        )
+
+        OcrLogger.logStrategySet("IdCardScanStrategy", sessionId)
+
+        OcrLogger.info("Camera preview started", "CameraManager", sessionId)
+        OcrLogger.warning("Low light conditions detected", "CameraManager", sessionId)
+
+        OcrLogger.logDocumentAnalyzerLaunch(
+            documentType = "ID_CARD",
+            language = "en",
+            country = "US",
+            serviceId = "ocr-service-v2",
+            sessionId = sessionId,
+        )
+
+        OcrLogger.info("Document detected in frame", "DocumentDetector", sessionId)
+        OcrLogger.warning("Document quality check: MARGINAL", "QualityAnalyzer", sessionId)
+        OcrLogger.warning("Lighting conditions: POOR", "QualityAnalyzer", sessionId)
+        OcrLogger.warning("Image blur detected", "QualityAnalyzer", sessionId)
+
+        OcrLogger.info("Starting OCR processing", "OCRProcessor", sessionId)
+        OcrLogger.warning("Low confidence in text extraction", "OCRProcessor", sessionId)
+
+        OcrLogger.logOCRError(
+            sessionId = sessionId,
+            resultCode = 400,
+            statusCode = "ERROR_INVALID_DOCUMENT",
+            errorMessage = "Document quality too low - insufficient lighting and image blur detected",
+            documentType = "ID_CARD",
+        )
+
+        OcrLogger.logDataValidation(
+            documentType = "ID_CARD",
+            isValid = false,
+            reason = "Extracted data failed validation checks",
+            sessionId = sessionId,
+        )
+
+        OcrLogger.error(
+            "Scan failed due to poor image quality",
+            "OCRMasterScanner",
+            sessionId = sessionId,
+        )
+
+        OcrLogger.endScanSession(
+            sessionId = sessionId,
+            status = "FAILED",
+            resultCode = 400,
+            statusCode = "ERROR_INVALID_DOCUMENT",
+            errorMessage = "Document quality too low",
+        )
+    }
 }
+
+

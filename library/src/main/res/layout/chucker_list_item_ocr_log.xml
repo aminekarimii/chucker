@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:focusable="true"
+    android:padding="@dimen/chucker_base_grid">
+
+    <TextView
+        android:id="@+id/logLevel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingEnd="@dimen/chucker_doub_grid"
+        android:textAppearance="@style/Chucker.TextAppearance.ListItem"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="RtlSymmetry"
+        tools:text="ERROR" />
+
+    <TextView
+        android:id="@+id/timestamp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/Chucker.TextAppearance.Label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="12:34:56" />
+
+    <TextView
+        android:id="@+id/component"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/chucker_half_grid"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/Chucker.TextAppearance.ListItem"
+        app:layout_constraintEnd_toStartOf="@+id/documentType"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/logLevel"
+        tools:text="OCRMasterScanner" />
+
+    <TextView
+        android:id="@+id/documentType"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/chucker_base_grid"
+        android:background="@drawable/chucker_ic_https"
+        android:paddingHorizontal="@dimen/chucker_half_grid"
+        android:paddingVertical="2dp"
+        android:textAppearance="@style/Chucker.TextAppearance.Label"
+        android:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/component"
+        tools:text="PASSPORT" />
+
+    <TextView
+        android:id="@+id/message"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/chucker_half_grid"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textAppearance="@style/Chucker.TextAppearance.Label"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/component"
+        tools:text="OCR Result received | ResultCode: 200 | StatusCode: SUCCESS" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+

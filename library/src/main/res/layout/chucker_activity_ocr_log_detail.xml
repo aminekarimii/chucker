@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fitsSystemWindows="true"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:popupTheme="@style/Chucker.Theme">
+
+            <TextView
+                android:id="@+id/toolbarTitle"
+                style="@style/Chucker.TextAppearance.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/chucker_doub_grid"
+                tools:text="OCR Log Detail" />
+
+        </com.google.android.material.appbar.MaterialToolbar>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/chucker_doub_grid">
+
+            <TextView
+                style="@style/Chucker.TextAppearance.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chucker_timestamp" />
+
+            <TextView
+                android:id="@+id/timestamp"
+                style="@style/Chucker.TextAppearance.ListItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/chucker_doub_grid"
+                tools:text="2024-01-15 14:30:45" />
+
+            <TextView
+                style="@style/Chucker.TextAppearance.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chucker_log_level" />
+
+            <TextView
+                android:id="@+id/logLevel"
+                style="@style/Chucker.TextAppearance.ListItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/chucker_doub_grid"
+                tools:text="ERROR" />
+
+            <TextView
+                style="@style/Chucker.TextAppearance.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chucker_component" />
+
+            <TextView
+                android:id="@+id/component"
+                style="@style/Chucker.TextAppearance.ListItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/chucker_doub_grid"
+                tools:text="OCRMasterScanner" />
+
+            <LinearLayout
+                android:id="@+id/documentTypeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/Chucker.TextAppearance.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chucker_document_type" />
+
+                <TextView
+                    android:id="@+id/documentType"
+                    style="@style/Chucker.TextAppearance.ListItem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/chucker_doub_grid"
+                    tools:text="PASSPORT" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/statusCodeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/Chucker.TextAppearance.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chucker_status_code" />
+
+                <TextView
+                    android:id="@+id/statusCode"
+                    style="@style/Chucker.TextAppearance.ListItem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/chucker_doub_grid"
+                    tools:text="SUCCESS" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/resultCodeGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/Chucker.TextAppearance.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chucker_result_code" />
+
+                <TextView
+                    android:id="@+id/resultCode"
+                    style="@style/Chucker.TextAppearance.ListItem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/chucker_doub_grid"
+                    tools:text="200" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/errorMessageGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/Chucker.TextAppearance.Label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/chucker_error_message" />
+
+                <TextView
+                    android:id="@+id/errorMessage"
+                    style="@style/Chucker.TextAppearance.ListItem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/chucker_doub_grid"
+                    tools:text="Document quality too low" />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/Chucker.TextAppearance.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chucker_message" />
+
+            <TextView
+                android:id="@+id/message"
+                style="@style/Chucker.TextAppearance.ListItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/chucker_doub_grid"
+                tools:text="Session Duration: 2.5s\nTotal Logs: 12" />
+
+            <TextView
+                style="@style/Chucker.TextAppearance.Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/chucker_doub_grid"
+                android:text="@string/chucker_session_logs" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/logsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/chucker_base_grid"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/chucker_list_item_session_log" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+

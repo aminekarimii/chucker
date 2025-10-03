@@ -11,8 +11,8 @@
         android:id="@+id/appBarLayout"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         android:fitsSystemWindows="true"
+        android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -20,61 +20,26 @@
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingBottom="4dp"
+            android:layout_height="?attr/actionBarSize"
             app:popupTheme="@style/Chucker.BaseTheme"
             app:subtitleTextAppearance="?attr/textAppearanceSubtitle2" />
 
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabMode="fixed"
+            app:tabGravity="fill" />
+
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/transactionsRecyclerView"
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:scrollbars="vertical"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/appBarLayout"
-        tools:listitem="@layout/chucker_list_item_transaction"
-        tools:visibility="gone" />
-
-    <androidx.constraintlayout.widget.Group
-        android:id="@+id/tutorialGroup"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:constraint_referenced_ids="tutorialTitle,tutorialLink,tutorialDescription" />
-
-    <TextView
-        android:id="@+id/tutorialTitle"
-        style="@style/Chucker.TextAppearance.ListItem"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/chucker_doub_grid"
-        android:layout_marginBottom="@dimen/chucker_base_grid"
-        android:text="@string/chucker_setup"
-        app:layout_constraintBottom_toTopOf="@id/tutorialDescription" />
-
-    <TextView
-        android:id="@+id/tutorialDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/chucker_doub_grid"
-        android:gravity="center_vertical"
-        android:text="@string/chucker_network_tutorial"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tutorialLink"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/chucker_doub_grid"
-        android:layout_marginTop="@dimen/chucker_base_grid"
-        android:gravity="center_vertical"
-        android:text="@string/chucker_check_readme"
-        app:layout_constraintTop_toBottomOf="@id/tutorialDescription" />
+        app:layout_constraintTop_toBottomOf="@id/appBarLayout" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

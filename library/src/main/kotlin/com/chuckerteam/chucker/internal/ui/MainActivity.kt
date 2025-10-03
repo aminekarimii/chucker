@@ -7,7 +7,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
-import android.text.method.LinkMovementMethod
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
@@ -21,10 +20,8 @@ import androidx.core.view.MenuCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DividerItemDecoration
 import com.chuckerteam.chucker.R
 import com.chuckerteam.chucker.api.Chucker
 import com.chuckerteam.chucker.databinding.ChuckerActivityMainBinding
@@ -40,9 +37,8 @@ import com.chuckerteam.chucker.internal.support.shareAsFile
 import com.chuckerteam.chucker.internal.support.showDialog
 import com.chuckerteam.chucker.internal.ui.MainActivity.ExportType.HAR
 import com.chuckerteam.chucker.internal.ui.MainActivity.ExportType.TEXT
-import com.chuckerteam.chucker.internal.ui.transaction.TransactionActivity
-import com.chuckerteam.chucker.internal.ui.transaction.TransactionAdapter
 import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,7 +52,7 @@ internal class MainActivity :
     private val viewModel: MainViewModel by viewModels()
 
     private lateinit var mainBinding: ChuckerActivityMainBinding
-    private lateinit var transactionsAdapter: TransactionAdapter
+    private lateinit var pagerAdapter: MainPagerAdapter
 
     private val applicationName: CharSequence
         get() = applicationInfo.loadLabel(packageManager)
@@ -88,20 +84,7 @@ internal class MainActivity :
         super.onCreate(savedInstanceState)
 
         mainBinding = ChuckerActivityMainBinding.inflate(layoutInflater)
-        transactionsAdapter =
-            TransactionAdapter(
-                context = this,
-                onTransactionClick = { transactionId ->
-                    if (viewModel.isItemSelected.value == true) {
-                        viewModel.toggleSelection(transactionId)
-                    } else {
-                        TransactionActivity.start(this, transactionId)
-                    }
-                },
-                onTransactionLongClick = { transactionId ->
-                    viewModel.startSelection(transactionId)
-                },
-            )
+        pagerAdapter = MainPagerAdapter(this, this)
 
         with(mainBinding) {
             setContentView(root)
@@ -109,32 +92,15 @@ internal class MainActivity :
             setSupportActionBar(toolbar)
             toolbar.subtitle = applicationName
 
-            tutorialLink.movementMethod = LinkMovementMethod.getInstance()
-            transactionsRecyclerView.apply {
-                setHasFixedSize(true)
-                addItemDecoration(
-                    DividerItemDecoration(
-                        this@MainActivity,
-                        DividerItemDecoration.VERTICAL,
-                    ),
-                )
-                adapter = transactionsAdapter
-            }
-        }
+            viewPager.adapter = pagerAdapter
 
-        viewModel.transactions.observe(
-            this,
-        ) { transactionTuples ->
-            transactionsAdapter.submitList(transactionTuples)
-            mainBinding.tutorialGroup.isVisible = transactionTuples.isEmpty()
+            TabLayoutMediator(tabLayout, viewPager) { tab, position ->
+                tab.text = pagerAdapter.getPageTitle(position)
+            }.attach()
         }
 
         if (Chucker.showNotifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             handleNotificationsPermission()
-        }
-
-        viewModel.isItemSelected.observe(this) { isSelected ->
-            transactionsAdapter.setSelectionMode(isSelected)
         }
     }
 
@@ -289,7 +255,6 @@ internal class MainActivity :
         super.onRestoreInstanceState(savedInstanceState)
         val selectedIds = savedInstanceState.getLongArray(KEY_SELECTED_TRANSACTION_IDS)?.toList().orEmpty()
         viewModel.restoreSelection(selectedIds)
-        transactionsAdapter.setSelectedTransactionIds(selectedIds)
     }
 
     private fun exportTransactions(
@@ -442,7 +407,7 @@ internal class MainActivity :
     }
 
     private fun resetSelection() {
-        transactionsAdapter.clearSelections()
+        // Selection is managed by fragments
     }
 
     companion object {

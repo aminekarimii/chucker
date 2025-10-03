@@ -5,10 +5,16 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.chuckerteam.chucker.internal.data.entity.HttpTransaction
+import com.chuckerteam.chucker.internal.data.entity.OcrLog
+import com.chuckerteam.chucker.internal.data.entity.OcrScanSession
 
-@Database(entities = [HttpTransaction::class], version = 10, exportSchema = false)
+@Database(entities = [HttpTransaction::class, OcrLog::class, OcrScanSession::class], version = 12, exportSchema = false)
 internal abstract class ChuckerDatabase : RoomDatabase() {
     abstract fun transactionDao(): HttpTransactionDao
+
+    abstract fun ocrLogDao(): OcrLogDao
+
+    abstract fun ocrScanSessionDao(): OcrScanSessionDao
 
     companion object {
         private const val DB_NAME = "chucker.db"

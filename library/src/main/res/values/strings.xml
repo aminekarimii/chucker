@@ -76,4 +76,23 @@
     <string name="chucker_copy_response">Copy Response</string>
     <string name="chucker_response_copied">Response Copied</string>
     <string name="chucker_request_copied">Request Copied</string>
+
+    <!-- OCR Logs -->
+    <string name="chucker_ocr_logs">OCR Logs</string>
+    <string name="chucker_http_transactions">HTTP</string>
+    <string name="chucker_no_ocr_logs_title">No OCR Sessions</string>
+    <string name="chucker_no_ocr_logs_description">OCR scan sessions will appear here when you use OcrLogger in your app.</string>
+    <string name="chucker_timestamp">Timestamp</string>
+    <string name="chucker_log_level">Log Level</string>
+    <string name="chucker_component">Component</string>
+    <string name="chucker_document_type">Document Type</string>
+    <string name="chucker_status_code">Status Code</string>
+    <string name="chucker_result_code">Result Code</string>
+    <string name="chucker_message">Message</string>
+    <string name="chucker_error_message">Error Message</string>
+    <string name="chucker_session_logs">Session Logs</string>
+    <string name="chucker_save_session">Save Session</string>
+    <string name="chucker_share_session">Share Session</string>
+    <string name="chucker_clear_ocr_logs_confirmation">Do you want to clear all OCR scan sessions?</string>
+    <string name="chucker_clear_selected_ocr_logs_confirmation">Do you want to clear the selected OCR scan sessions?</string>
 </resources>
