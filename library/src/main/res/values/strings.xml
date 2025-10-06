@@ -64,4 +64,13 @@
     <string name="chucker_graphql_operation_is_empty"> &lt;Unable to discover GraphQL operation name&gt;</string>
     <string name="chucker_scroll_buttons_for_search">Buttons to scroll the search items</string>
     <string name="chucker_search_results_title">Search Results:</string>
+
+    <!-- OCR Logs -->
+    <string name="chucker_tab_http">HTTP</string>
+    <string name="chucker_tab_ocr">OCR Logs</string>
+    <string name="chucker_ocr_session_status">Status</string>
+    <string name="chucker_ocr_session_duration">Duration</string>
+    <string name="chucker_ocr_session_logs">Logs</string>
+    <string name="chucker_ocr_save_session">Save Session</string>
+    <string name="chucker_ocr_share_session">Share Session</string>
 </resources>
